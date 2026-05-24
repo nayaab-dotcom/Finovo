@@ -18,9 +18,9 @@ import {
   User,
   Mail,
   Lock,
-  Google,
   Activity
 } from 'lucide-react';
+
 
 export default function LandingPage() {
   const [authTab, setAuthTab] = useState<'login' | 'signup'>('signup');
