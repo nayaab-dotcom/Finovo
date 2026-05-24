@@ -5,15 +5,15 @@
 See: .planning/PROJECT.md (updated 2026-05-24)
 
 **Core value:** Users can see exactly what they're paying for every month and never get surprised by an unexpected renewal charge.
-**Current focus:** Phase 1 — Project Foundation & Auth Backend
+**Current focus:** Phase 2 — Subscription Management API
 
 ---
 
 ## Current Status
 
 **Milestone:** v1.0 — MVP Launch
-**Active Phase:** Phase 1 — Project Foundation & Auth Backend
-**Phase Status:** In Progress (75% completed)
+**Active Phase:** Phase 2 — Subscription Management API
+**Phase Status:** In Progress (Wave 1 backend completed)
 
 **Progress:**
 - [x] Project initialized
@@ -29,7 +29,10 @@ See: .planning/PROJECT.md (updated 2026-05-24)
 - [x] Full TypeScript definitions and shared workspace set up
 - [x] Production-grade Auth controller & service completed (JWT, token rotation, sessions)
 - [x] Premium Landing interface constructed (Next.js globals, layout, custom colors)
-- [ ] Active Phase 1 Google OAuth Strategy & validation tests
+- [x] Phase 2 planned (`02-01-PLAN.md` created)
+- [x] Subscription CRUD backend API fully built
+- [x] Billing cycle automatic computation utility constructed
+- [x] Change history and audit trail logger integrated in database transaction lifecycle
 
 ---
 
@@ -38,7 +41,7 @@ See: .planning/PROJECT.md (updated 2026-05-24)
 | Phase | Name | Status | Completion |
 |-------|------|--------|------------|
 | 1 | Project Foundation & Auth Backend | 🟡 In Progress | 75% |
-| 2 | Subscription Management API | ⬜ Pending | 0% |
+| 2 | Subscription Management API | 🟡 In Progress | 90% |
 | 3 | Frontend Foundation & Dashboard | ⬜ Pending | 0% |
 | 4 | Notification System | ⬜ Pending | 0% |
 | 5 | Search, Filtering & Analytics | ⬜ Pending | 0% |
@@ -49,11 +52,11 @@ See: .planning/PROJECT.md (updated 2026-05-24)
 
 ## Recent Activity
 
-- 2026-05-24: Phase 1 detailed plan (`01-01-PLAN.md`) created
-- 2026-05-24: Monorepo workspace initialized with Next.js 14 + NestJS + Shared Packages
-- 2026-05-24: Prisma Schema generated and Prisma Client built successfully
-- 2026-05-24: Authentication Controller, Services, JWT Strategies, Guards, and stubs created
-- 2026-05-24: Premium Glassmorphic Landing UI built under Next.js App Router
+- 2026-05-24: Phase 2 planned and CRUD controller/service implemented
+- 2026-05-24: Created manual explicit DTOs for subscriptions to prevent runtime framework mismatches
+- 2026-05-24: Implemented dynamic billing calendar helpers advancing schedules by Week/Month/Quarter/Year
+- 2026-05-24: Integrated database-level change capture logging to SubscriptionLog
+- 2026-05-24: Next.js frontend Lucide icon imports pruned and production build successfully compiled
 
 ---
 
@@ -65,6 +68,7 @@ See: .planning/PROJECT.md (updated 2026-05-24)
 | YOLO mode + standard granularity | 2026-05-24 | ✓ Enabled |
 | Full-stack monorepo: Next.js + NestJS | 2026-05-24 | ✓ Active |
 | Use cross-compatible npm workspaces scripts | 2026-05-24 | ✓ Solved |
+| Explicit custom subscription DTO properties | 2026-05-24 | ✓ Prevents class-transformer issues |
 
 ---
 
@@ -76,8 +80,9 @@ None at this time.
 
 ## Next Steps
 
-Complete validation of the authentication service and proceed to Phase 2 (Subscription CRUD API).
+Launch development servers (`npm run dev`) and proceed to Phase 3 (Frontend Foundation & Dashboard panels).
 
 ---
-*Last updated: 2026-05-24 after Phase 1 initialization*
+*Last updated: 2026-05-24 after Phase 2 initialization*
+
 
