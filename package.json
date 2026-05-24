@@ -1,0 +1,23 @@
+{
+  "name": "subtrack",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "install:all": "npm install --workspaces --include=dev",
+    "dev:api": "npm run dev --workspace=@subtrack/api",
+    "dev:web": "npm run dev --workspace=@subtrack/web",
+    "dev": "npm run dev --workspaces --parallel",
+    "build:api": "npm run build --workspace=@subtrack/api",
+    "build:web": "npm run build --workspace=@subtrack/web",
+    "lint": "npm run lint --workspaces",
+    "test": "npm run test --workspace=@subtrack/api"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4"
+  }
+}
+

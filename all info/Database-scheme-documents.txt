@@ -1,0 +1,615 @@
+# SubTrack — Database Schema Documentation
+
+# 1. Database Overview
+
+## Database Type
+
+Relational Database
+
+## Primary Database
+
+PostgreSQL
+
+---
+
+# Why PostgreSQL?
+
+PostgreSQL is chosen because it provides:
+
+* ACID compliance
+* transactional consistency
+* strong relational modeling
+* scalability
+* indexing support
+* fintech-grade reliability
+
+The database is designed to support:
+
+* subscription tracking
+* analytics
+* notifications
+* authentication
+* financial reporting
+* future scalability
+
+---
+
+# 2. Database Architecture
+
+# Core Entities
+
+```txt id="c1ub6r"
+Users
+ ├── Subscriptions
+ │      ├── Notifications
+ │      ├── PaymentMethods
+ │      └── SubscriptionLogs
+ │
+ ├── UserSettings
+ ├── Sessions
+ └── AnalyticsSnapshots
+```
+
+---
+
+# 3. Naming Conventions
+
+## Table Naming
+
+* snake_case
+* pluralized tables
+
+Examples:
+
+```txt id="l0jlwm"
+users
+subscriptions
+notifications
+```
+
+---
+
+## Column Naming
+
+* snake_case
+
+Examples:
+
+```txt id="rmjlwm"
+created_at
+updated_at
+next_billing_date
+```
+
+---
+
+# 4. Users Table
+
+# Purpose
+
+Stores user account information.
+
+---
+
+# Schema
+
+```sql id="vlu8sx"
+CREATE TABLE users (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+  name VARCHAR(120) NOT NULL,
+
+  email VARCHAR(255) UNIQUE NOT NULL,
+
+  password_hash TEXT NOT NULL,
+
+  avatar_url TEXT,
+
+  auth_provider VARCHAR(50) DEFAULT 'EMAIL',
+
+  is_verified BOOLEAN DEFAULT FALSE,
+
+  created_at TIMESTAMP DEFAULT NOW(),
+
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+```
+
+---
+
+# Relationships
+
+* One user → many subscriptions
+* One user → many notifications
+* One user → many sessions
+
+---
+
+# Indexes
+
+```sql id="ql0jlwm"
+CREATE INDEX idx_users_email
+ON users(email);
+```
+
+---
+
+# 5. Sessions Table
+
+# Purpose
+
+Stores refresh tokens and login sessions.
+
+---
+
+# Schema
+
+```sql id="k4hjlwm"
+CREATE TABLE sessions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+
+  refresh_token TEXT NOT NULL,
+
+  expires_at TIMESTAMP NOT NULL,
+
+  created_at TIMESTAMP DEFAULT NOW()
+);
+```
+
+---
+
+# Relationships
+
+* Many sessions → one user
+
+---
+
+# 6. Subscriptions Table
+
+# Purpose
+
+Stores recurring subscription records.
+
+---
+
+# Schema
+
+```sql id="jlwm9m"
+CREATE TABLE subscriptions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+
+  name VARCHAR(255) NOT NULL,
+
+  description TEXT,
+
+  category VARCHAR(100),
+
+  logo_url TEXT,
+
+  billing_cycle VARCHAR(20) NOT NULL,
+
+  price NUMERIC(10,2) NOT NULL,
+
+  currency VARCHAR(10) DEFAULT 'INR',
+
+  status VARCHAR(20) DEFAULT 'ACTIVE',
+
+  payment_method_id UUID,
+
+  next_billing_date DATE NOT NULL,
+
+  last_billed_date DATE,
+
+  trial_end_date DATE,
+
+  auto_renew BOOLEAN DEFAULT TRUE,
+
+  created_at TIMESTAMP DEFAULT NOW(),
+
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+```
+
+---
+
+# Relationships
+
+* Many subscriptions → one user
+* One subscription → many notifications
+* One subscription → many logs
+
+---
+
+# Enum Recommendations
+
+## billing_cycle
+
+```txt id="mjlwm5"
+MONTHLY
+YEARLY
+WEEKLY
+QUARTERLY
+```
+
+---
+
+## status
+
+```txt id="jlwm92"
+ACTIVE
+PAUSED
+CANCELED
+EXPIRED
+```
+
+---
+
+# Indexes
+
+```sql id="zjlwm3"
+CREATE INDEX idx_subscriptions_user_id
+ON subscriptions(user_id);
+
+CREATE INDEX idx_subscriptions_next_billing
+ON subscriptions(next_billing_date);
+```
+
+---
+
+# 7. Payment Methods Table
+
+# Purpose
+
+Stores payment method metadata.
+
+---
+
+# Schema
+
+```sql id="jlwm8k"
+CREATE TABLE payment_methods (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+
+  provider VARCHAR(100),
+
+  method_type VARCHAR(50),
+
+  last_four_digits VARCHAR(4),
+
+  expiry_month INT,
+
+  expiry_year INT,
+
+  is_default BOOLEAN DEFAULT FALSE,
+
+  created_at TIMESTAMP DEFAULT NOW()
+);
+```
+
+---
+
+# Example Providers
+
+```txt id="jlwm6w"
+UPI
+VISA
+MASTERCARD
+PAYPAL
+APPLE_PAY
+```
+
+---
+
+# 8. Notifications Table
+
+# Purpose
+
+Stores reminder and system notifications.
+
+---
+
+# Schema
+
+```sql id="jlwm4x"
+CREATE TABLE notifications (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+
+  subscription_id UUID REFERENCES subscriptions(id) ON DELETE CASCADE,
+
+  type VARCHAR(50),
+
+  title VARCHAR(255),
+
+  message TEXT,
+
+  delivery_channel VARCHAR(50),
+
+  status VARCHAR(50),
+
+  scheduled_at TIMESTAMP,
+
+  sent_at TIMESTAMP,
+
+  read_at TIMESTAMP,
+
+  created_at TIMESTAMP DEFAULT NOW()
+);
+```
+
+---
+
+# Example Types
+
+```txt id="jlwm2t"
+RENEWAL_REMINDER
+FAILED_PAYMENT
+PRICE_INCREASE
+TRIAL_ENDING
+```
+
+---
+
+# Example Channels
+
+```txt id="jlwm1s"
+EMAIL
+SMS
+PUSH
+IN_APP
+```
+
+---
+
+# 9. Subscription Logs Table
+
+# Purpose
+
+Tracks historical subscription events.
+
+---
+
+# Schema
+
+```sql id="jlwm0p"
+CREATE TABLE subscription_logs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+  subscription_id UUID REFERENCES subscriptions(id) ON DELETE CASCADE,
+
+  event_type VARCHAR(100),
+
+  old_value JSONB,
+
+  new_value JSONB,
+
+  created_at TIMESTAMP DEFAULT NOW()
+);
+```
+
+---
+
+# Example Events
+
+```txt id="jlwm7d"
+PRICE_UPDATED
+STATUS_CHANGED
+BILLING_DATE_UPDATED
+```
+
+---
+
+# 10. Analytics Snapshots Table
+
+# Purpose
+
+Stores precomputed analytics data.
+
+---
+
+# Schema
+
+```sql id="jlwm3a"
+CREATE TABLE analytics_snapshots (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+
+  monthly_spend NUMERIC(10,2),
+
+  yearly_projection NUMERIC(10,2),
+
+  active_subscriptions INT,
+
+  generated_at TIMESTAMP DEFAULT NOW()
+);
+```
+
+---
+
+# Why Store Snapshots?
+
+Benefits:
+
+* faster dashboards
+* reduced query complexity
+* scalable analytics rendering
+
+---
+
+# 11. User Settings Table
+
+# Purpose
+
+Stores user preferences.
+
+---
+
+# Schema
+
+```sql id="jlwm5u"
+CREATE TABLE user_settings (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+  user_id UUID UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+
+  email_notifications BOOLEAN DEFAULT TRUE,
+
+  push_notifications BOOLEAN DEFAULT TRUE,
+
+  reminder_days_before INT DEFAULT 3,
+
+  currency VARCHAR(10) DEFAULT 'INR',
+
+  timezone VARCHAR(100),
+
+  theme VARCHAR(20) DEFAULT 'LIGHT',
+
+  created_at TIMESTAMP DEFAULT NOW()
+);
+```
+
+---
+
+# 12. Relationships Summary
+
+```txt id="jlwm8y"
+users
+ ├── subscriptions
+ ├── notifications
+ ├── payment_methods
+ ├── sessions
+ ├── analytics_snapshots
+ └── user_settings
+```
+
+---
+
+# 13. Recommended Prisma Models
+
+Example:
+
+```prisma id="jlwm9z"
+model User {
+  id              String   @id @default(uuid())
+  name            String
+  email           String   @unique
+  passwordHash    String
+
+  subscriptions   Subscription[]
+  notifications   Notification[]
+
+  createdAt       DateTime @default(now())
+}
+```
+
+---
+
+# 14. Database Optimization Strategy
+
+# Indexing
+
+Important indexes:
+
+* email
+* user_id
+* next_billing_date
+* created_at
+
+---
+
+# Query Optimization
+
+* pagination
+* selective fields
+* aggregation caching
+
+---
+
+# Caching Strategy
+
+Use Redis for:
+
+* dashboard caching
+* analytics caching
+* session storage
+
+---
+
+# 15. Security Considerations
+
+# Important Rules
+
+* never store raw passwords
+* encrypt sensitive fields
+* validate all inputs
+* implement audit logs
+* use prepared statements
+
+---
+
+# Sensitive Data
+
+Avoid storing:
+
+* full card numbers
+* CVV
+* banking credentials
+
+Use tokenized systems instead.
+
+---
+
+# 16. Future Database Expansion
+
+# Planned Future Tables
+
+## bank_accounts
+
+For financial integrations.
+
+## recurring_transaction_detection
+
+For AI-powered subscription detection.
+
+## family_plans
+
+For shared subscriptions.
+
+## ai_insights
+
+For financial recommendation systems.
+
+---
+
+# 17. Scaling Considerations
+
+# Future Improvements
+
+* read replicas
+* partitioning
+* analytics warehouse
+* event sourcing
+* CQRS architecture
+
+---
+
+# 18. Engineering Principles
+
+The schema is designed to prioritize:
+
+* normalization
+* scalability
+* maintainability
+* fintech-grade consistency
+* auditability
+* performance
+
+The structure intentionally mirrors production-ready fintech backend systems while remaining manageable for a solo developer project.

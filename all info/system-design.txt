@@ -1,0 +1,546 @@
+# SubTrack — System Design Document
+
+# 1. High-Level System Overview
+
+SubTrack is a subscription management fintech application that allows users to:
+
+* track subscriptions
+* manage recurring expenses
+* receive renewal reminders
+* analyze spending habits
+* receive smart financial insights
+
+The system is designed using modular service-oriented architecture for scalability, maintainability, and fintech-grade reliability.
+
+---
+
+# 2. High-Level Architecture
+
+```txt id="hv9fd0"
+                    ┌────────────────────┐
+                    │     Frontend       │
+                    │  Next.js Web App   │
+                    └─────────┬──────────┘
+                              │ HTTPS
+                              ▼
+                    ┌────────────────────┐
+                    │    API Gateway     │
+                    │     NestJS API     │
+                    └─────────┬──────────┘
+         ┌────────────────────┼────────────────────┐
+         ▼                    ▼                    ▼
+ ┌─────────────┐      ┌──────────────┐      ┌──────────────┐
+ │ Auth Module │      │ Subscription │      │ Analytics    │
+ │ JWT/OAuth   │      │ Service      │      │ Service      │
+ └──────┬──────┘      └──────┬───────┘      └──────┬───────┘
+        ▼                    ▼                     ▼
+ ┌──────────────────────────────────────────────────────┐
+ │                 PostgreSQL Database                 │
+ └──────────────────────────────────────────────────────┘
+                              │
+                              ▼
+                   ┌────────────────────┐
+                   │ Redis + BullMQ     │
+                   │ Background Jobs    │
+                   └─────────┬──────────┘
+                             ▼
+                 ┌──────────────────────┐
+                 │ Notification Service │
+                 │ Email / SMS / Push   │
+                 └──────────────────────┘
+```
+
+---
+
+# 3. Frontend Architecture
+
+# Tech Stack
+
+* Next.js
+* TypeScript
+* Tailwind CSS
+* Zustand
+* Axios
+* React Query
+
+---
+
+# Frontend Folder Structure
+
+```txt id="6e8jfr"
+src/
+ ├── app/
+ ├── components/
+ ├── features/
+ │    ├── auth/
+ │    ├── dashboard/
+ │    ├── subscriptions/
+ │    ├── analytics/
+ │    └── notifications/
+ ├── hooks/
+ ├── services/
+ ├── store/
+ ├── utils/
+ └── types/
+```
+
+---
+
+# Frontend Responsibilities
+
+## Authentication
+
+* login/signup
+* token storage
+* route protection
+
+## Dashboard Rendering
+
+* charts
+* spending analytics
+* subscription summaries
+
+## State Management
+
+* auth state
+* subscription state
+* notification state
+
+## API Communication
+
+Frontend communicates with backend using REST APIs.
+
+---
+
+# 4. Backend Architecture
+
+# Tech Stack
+
+* NestJS
+* TypeScript
+* PostgreSQL
+* Prisma ORM
+* Redis
+* BullMQ
+
+---
+
+# Backend Folder Structure
+
+```txt id="jlwmrf"
+src/
+ ├── auth/
+ ├── users/
+ ├── subscriptions/
+ ├── analytics/
+ ├── notifications/
+ ├── jobs/
+ ├── prisma/
+ ├── common/
+ ├── config/
+ └── main.ts
+```
+
+---
+
+# 5. Core Backend Modules
+
+# Auth Module
+
+## Responsibilities
+
+* signup/login
+* JWT issuance
+* refresh token rotation
+* OAuth authentication
+* password hashing
+
+## Security
+
+* bcrypt hashing
+* access tokens
+* refresh tokens
+* role guards
+
+---
+
+# Subscription Module
+
+## Responsibilities
+
+* CRUD operations
+* billing cycle management
+* renewal tracking
+* subscription categorization
+
+## Core Logic
+
+* monthly/yearly billing calculations
+* renewal scheduling
+* active/canceled states
+
+---
+
+# Analytics Module
+
+## Responsibilities
+
+* monthly spending calculations
+* yearly projections
+* category analysis
+* financial insights
+
+## Query Examples
+
+```sql id="66s2zy"
+SELECT SUM(price)
+FROM subscriptions
+WHERE user_id = ?
+AND status = 'ACTIVE';
+```
+
+---
+
+# Notification Module
+
+## Responsibilities
+
+* reminder scheduling
+* email sending
+* push notifications
+* failed payment alerts
+
+---
+
+# Jobs Module
+
+Uses:
+
+* Redis
+* BullMQ
+
+## Responsibilities
+
+* schedule renewal reminders
+* process notification queues
+* background analytics processing
+
+---
+
+# 6. Database Design
+
+# Database Choice
+
+PostgreSQL chosen because:
+
+* transactional consistency
+* structured financial data
+* strong relational support
+
+---
+
+# Entity Relationship Overview
+
+```txt id="62x3ln"
+User
+ ├── Subscriptions
+ │      ├── Notifications
+ │      └── Analytics Data
+```
+
+---
+
+# Users Table
+
+```sql id="fl05y5"
+CREATE TABLE users (
+  id UUID PRIMARY KEY,
+  email TEXT UNIQUE NOT NULL,
+  password TEXT NOT NULL,
+  created_at TIMESTAMP,
+  updated_at TIMESTAMP
+);
+```
+
+---
+
+# Subscriptions Table
+
+```sql id="ol3r4t"
+CREATE TABLE subscriptions (
+  id UUID PRIMARY KEY,
+  user_id UUID REFERENCES users(id),
+  name TEXT NOT NULL,
+  category TEXT,
+  price NUMERIC,
+  billing_cycle TEXT,
+  next_billing_date TIMESTAMP,
+  status TEXT,
+  created_at TIMESTAMP
+);
+```
+
+---
+
+# Notifications Table
+
+```sql id="74v65y"
+CREATE TABLE notifications (
+  id UUID PRIMARY KEY,
+  user_id UUID REFERENCES users(id),
+  subscription_id UUID REFERENCES subscriptions(id),
+  type TEXT,
+  sent_at TIMESTAMP,
+  status TEXT
+);
+```
+
+---
+
+# 7. Authentication Flow
+
+```txt id="w4w2je"
+User Login Request
+        ↓
+Auth Controller
+        ↓
+Validate Credentials
+        ↓
+Generate JWT + Refresh Token
+        ↓
+Return Tokens
+        ↓
+Frontend Stores Securely
+```
+
+---
+
+# 8. Subscription Creation Flow
+
+```txt id="d0v2s8"
+User Adds Subscription
+        ↓
+Validate Request DTO
+        ↓
+Store Subscription
+        ↓
+Create Reminder Job
+        ↓
+Queue Notification
+        ↓
+Return Success Response
+```
+
+---
+
+# 9. Notification System Design
+
+# Reminder Flow
+
+```txt id="quv72i"
+Cron Scheduler
+      ↓
+Check Upcoming Renewals
+      ↓
+Push Jobs to BullMQ Queue
+      ↓
+Worker Processes Queue
+      ↓
+Email/SMS Sent
+```
+
+---
+
+# Queue System
+
+# Why Queues?
+
+Prevents:
+
+* API blocking
+* notification delays
+* scaling issues
+
+# Queue Tech
+
+* Redis
+* BullMQ
+
+---
+
+# 10. Analytics Engine Design
+
+# Processing Flow
+
+```txt id="g4s8mb"
+Subscriptions Data
+        ↓
+Aggregation Queries
+        ↓
+Monthly Calculations
+        ↓
+Insights Generated
+        ↓
+Dashboard Rendering
+```
+
+---
+
+# Example Metrics
+
+* monthly spending
+* yearly projections
+* category distribution
+* average subscription cost
+
+---
+
+# 11. Security Architecture
+
+# Security Features
+
+* JWT auth
+* refresh token rotation
+* rate limiting
+* input validation
+* DTO validation
+* bcrypt hashing
+* CORS protection
+
+---
+
+# Recommended Security Middleware
+
+```txt id="j3q4gi"
+helmet
+cors
+class-validator
+rate limiting
+```
+
+---
+
+# 12. Scalability Design
+
+# Horizontal Scalability
+
+Backend services can scale independently.
+
+## Examples
+
+* analytics workers
+* notification workers
+* API instances
+
+---
+
+# Database Optimization
+
+* indexing
+* query optimization
+* caching with Redis
+
+---
+
+# Future Scaling
+
+Potential migration:
+
+* microservices
+* Kafka event system
+* distributed queues
+
+---
+
+# 13. Deployment Architecture
+
+# Frontend
+
+* Vercel
+
+# Backend
+
+* Railway / AWS ECS
+
+# Database
+
+* Supabase PostgreSQL / AWS RDS
+
+# Cache & Queues
+
+* Redis Cloud
+
+---
+
+# Deployment Flow
+
+```txt id="gzg7b4"
+GitHub Push
+      ↓
+CI/CD Pipeline
+      ↓
+Frontend Deployment
+      ↓
+Backend Deployment
+      ↓
+Database Migration
+```
+
+---
+
+# 14. Monitoring & Logging
+
+# Logging
+
+* request logs
+* error logs
+* audit logs
+
+# Monitoring
+
+* uptime tracking
+* API latency
+* queue health
+
+## Recommended Tools
+
+* Sentry
+* Grafana
+* Prometheus
+
+---
+
+# 15. Future Architecture Improvements
+
+# V2
+
+* bank integrations
+* automated subscription detection
+* AI insights
+
+# V3
+
+* microservices
+* Kafka event streaming
+* mobile applications
+
+# V4
+
+* real-time financial assistant
+* predictive analytics
+* enterprise SaaS management
+
+---
+
+# 16. Key Engineering Principles
+
+The system should prioritize:
+
+* security
+* modularity
+* scalability
+* reliability
+* clean architecture
+* maintainability
+
+The architecture is intentionally designed to resemble real fintech startup infrastructure while remaining manageable for a solo developer project.

@@ -1,0 +1,708 @@
+# SubTrack — User Flow & UX Documentation
+
+# 1. UX Vision
+
+## Product Experience Goal
+
+SubTrack should feel:
+
+* clean
+* modern
+* trustworthy
+* calming
+* financially intelligent
+* proactive rather than reactive
+
+The product should help users:
+
+* feel in control of recurring expenses
+* reduce financial anxiety
+* quickly understand spending
+* take actions with minimal friction
+
+---
+
+# 2. UX Principles
+
+# 2.1 Simplicity First
+
+Financial apps can easily become overwhelming.
+
+The UI should:
+
+* reduce cognitive load
+* avoid clutter
+* prioritize important information
+
+---
+
+# 2.2 Actionable Insights
+
+The app should not only display data.
+
+It should:
+
+* guide decisions
+* suggest actions
+* highlight financial risks
+
+Example:
+
+```txt id="jrm3z8"
+"You are paying for 3 unused subscriptions."
+```
+
+---
+
+# 2.3 Financial Trust
+
+Users are sharing financial information.
+
+The interface should feel:
+
+* secure
+* stable
+* transparent
+
+---
+
+# 2.4 Mobile-First Design
+
+Most users will use the platform primarily on mobile devices.
+
+Prioritize:
+
+* thumb-friendly navigation
+* large touch targets
+* responsive layouts
+
+---
+
+# 3. Core User Personas
+
+# Persona 1 — Student
+
+## Goals
+
+* track entertainment subscriptions
+* avoid surprise renewals
+* reduce monthly expenses
+
+## Pain Points
+
+* forgets billing dates
+* overspends on streaming services
+
+---
+
+# Persona 2 — Young Professional
+
+## Goals
+
+* optimize SaaS spending
+* monitor recurring expenses
+* improve budgeting
+
+## Pain Points
+
+* too many subscriptions
+* lacks centralized visibility
+
+---
+
+# Persona 3 — Freelancer
+
+## Goals
+
+* manage business tools
+* track software costs
+* separate personal/business spending
+
+---
+
+# 4. Global Navigation Structure
+
+# Main Navigation
+
+```txt id="h1s5lb"
+Dashboard
+Subscriptions
+Analytics
+Notifications
+Settings
+```
+
+---
+
+# Mobile Navigation
+
+Bottom tab navigation:
+
+```txt id="0xsm8e"
+Home
+Subscriptions
+Add
+Analytics
+Profile
+```
+
+---
+
+# 5. Primary User Flow
+
+# User Journey Overview
+
+```txt id="0yz6zq"
+Landing Page
+    ↓
+Signup/Login
+    ↓
+Onboarding
+    ↓
+Dashboard
+    ↓
+Add Subscription
+    ↓
+Track & Analyze Spending
+    ↓
+Receive Reminders
+    ↓
+Financial Insights
+```
+
+---
+
+# 6. Authentication Flow
+
+# Signup Flow
+
+```txt id="1xjlwm"
+Landing Page
+    ↓
+Signup Screen
+    ↓
+Enter Email & Password
+    ↓
+Verify Email
+    ↓
+Welcome Onboarding
+    ↓
+Dashboard
+```
+
+---
+
+# Login Flow
+
+```txt id="yjlwm8"
+Login Screen
+    ↓
+Credentials Validation
+    ↓
+JWT Session Created
+    ↓
+Dashboard
+```
+
+---
+
+# UX Notes
+
+* social login should be visible
+* minimal form fields
+* strong visual trust indicators
+
+---
+
+# 7. Onboarding Flow
+
+# Goal
+
+Help users quickly understand product value.
+
+---
+
+# Step 1 — Welcome Screen
+
+Message:
+
+```txt id="jlwm9n"
+"Track and optimize all your subscriptions in one place."
+```
+
+CTA:
+
+```txt id="3jlwm"
+Get Started
+```
+
+---
+
+# Step 2 — Add First Subscription
+
+Prompt:
+
+```txt id="jlwm2a"
+"What subscriptions do you currently use?"
+```
+
+Suggested quick-add:
+
+* Netflix
+* Spotify
+* Adobe
+* ChatGPT
+
+---
+
+# Step 3 — Notification Preferences
+
+Options:
+
+* email reminders
+* push reminders
+* reminder timing
+
+---
+
+# Step 4 — Dashboard Introduction
+
+Tooltip walkthrough:
+
+* monthly spending
+* upcoming renewals
+* analytics charts
+
+---
+
+# 8. Dashboard UX
+
+# Dashboard Goals
+
+Users should instantly understand:
+
+* total spending
+* upcoming bills
+* financial patterns
+
+---
+
+# Dashboard Sections
+
+## Section 1 — Financial Summary
+
+Display:
+
+* monthly spend
+* yearly projection
+* active subscriptions
+* upcoming renewals
+
+---
+
+## Section 2 — Spending Analytics
+
+Charts:
+
+* monthly trends
+* category breakdown
+* subscription growth
+
+---
+
+## Section 3 — Smart Insights
+
+Examples:
+
+```txt id="jlwm4q"
+"You spent 18% more this month."
+```
+
+```txt id="jlwm6r"
+"You may save ₹1,200 by canceling unused subscriptions."
+```
+
+---
+
+## Section 4 — Upcoming Renewals
+
+Cards showing:
+
+* service name
+* renewal date
+* amount
+
+---
+
+# UX Notes
+
+* important metrics above the fold
+* avoid excessive charts
+* use visual hierarchy carefully
+
+---
+
+# 9. Subscription Management Flow
+
+# Add Subscription Flow
+
+```txt id="jlwm8m"
+Click Add Subscription
+      ↓
+Open Modal/Form
+      ↓
+Enter Subscription Details
+      ↓
+Save Subscription
+      ↓
+Confirmation Toast
+      ↓
+Dashboard Updated
+```
+
+---
+
+# Required Fields
+
+```txt id="jlwm1f"
+Subscription Name
+Price
+Billing Cycle
+Next Billing Date
+Category
+```
+
+---
+
+# Optional Fields
+
+```txt id="jlwm5h"
+Description
+Logo
+Payment Method
+Notes
+```
+
+---
+
+# UX Notes
+
+* quick-add templates
+* autocomplete popular services
+* instant validation feedback
+
+---
+
+# 10. Subscription Detail Page
+
+# Sections
+
+## Overview
+
+* name
+* price
+* billing cycle
+* status
+
+---
+
+## Payment History
+
+* previous renewals
+* failed payments
+
+---
+
+## Analytics
+
+* yearly cost
+* category comparison
+
+---
+
+## Actions
+
+Buttons:
+
+* edit
+* pause
+* cancel
+* delete
+
+---
+
+# 11. Analytics UX
+
+# Goals
+
+Help users:
+
+* identify waste
+* optimize spending
+* understand financial behavior
+
+---
+
+# Analytics Views
+
+## Monthly Spending
+
+Line chart
+
+---
+
+## Category Breakdown
+
+Pie chart
+
+---
+
+## Yearly Projection
+
+Forecast visualization
+
+---
+
+## Subscription Trends
+
+Growth over time
+
+---
+
+# UX Notes
+
+* charts should remain simple
+* emphasize actionable insights
+* avoid excessive technicality
+
+---
+
+# 12. Notification UX
+
+# Notification Types
+
+```txt id="jlwm0x"
+Renewal Reminder
+Trial Ending
+Failed Payment
+Price Increase
+```
+
+---
+
+# Notification Flow
+
+```txt id="jlwm7v"
+System Detects Event
+      ↓
+Queue Notification
+      ↓
+Send Email/Push
+      ↓
+Display In-App Notification
+```
+
+---
+
+# Notification Center
+
+Features:
+
+* unread count
+* mark as read
+* filter notifications
+
+---
+
+# 13. Settings UX
+
+# Sections
+
+## Profile Settings
+
+* name
+* email
+* password
+
+---
+
+## Notification Settings
+
+* reminder timing
+* push/email preferences
+
+---
+
+## Appearance
+
+* dark mode
+* light mode
+
+---
+
+## Currency & Locale
+
+* INR/USD/etc
+* timezone
+
+---
+
+# 14. Empty States UX
+
+# Example — No Subscriptions
+
+Message:
+
+```txt id="jlwm4p"
+"You haven’t added any subscriptions yet."
+```
+
+CTA:
+
+```txt id="jlwm3g"
+Add Your First Subscription
+```
+
+---
+
+# Importance
+
+Empty states should:
+
+* educate users
+* encourage actions
+* reduce confusion
+
+---
+
+# 15. Error Handling UX
+
+# Principles
+
+* clear language
+* non-technical messaging
+* recovery guidance
+
+---
+
+# Example
+
+Bad:
+
+```txt id="jlwm8b"
+500 Internal Server Error
+```
+
+Good:
+
+```txt id="jlwm2k"
+"We couldn’t save your subscription. Please try again."
+```
+
+---
+
+# 16. Loading States UX
+
+Use:
+
+* skeleton loaders
+* progress indicators
+* optimistic UI updates
+
+Avoid:
+
+* blank screens
+* blocking experiences
+
+---
+
+# 17. Accessibility Guidelines
+
+# Requirements
+
+* keyboard navigation
+* proper contrast ratios
+* screen reader support
+* semantic HTML
+
+---
+
+# 18. Design System Recommendations
+
+# Colors
+
+* calming financial tones
+* neutral backgrounds
+* subtle accent colors
+
+---
+
+# Typography
+
+* readable
+* minimal
+* strong hierarchy
+
+---
+
+# Components
+
+Reusable:
+
+* cards
+* buttons
+* charts
+* modals
+* tables
+
+---
+
+# 19. Future UX Enhancements
+
+# V2
+
+* AI financial assistant
+* recurring transaction detection
+* smart cancellation flows
+
+---
+
+# V3
+
+* shared family subscriptions
+* collaborative budgeting
+* mobile app
+
+---
+
+# 20. UX Success Metrics
+
+Track:
+
+* onboarding completion rate
+* subscription creation rate
+* reminder engagement
+* dashboard usage
+* retention rate
+
+---
+
+# 21. Final UX Philosophy
+
+SubTrack should feel like:
+
+* a financial assistant
+* not just a tracking tool
+
+The experience should:
+
+* simplify financial awareness
+* reduce subscription fatigue
+* proactively guide smarter decisions
+
+The UX should balance:
+
+* fintech trust
+* startup simplicity
+* intelligent automation
+* modern dashboard aesthetics

@@ -1,0 +1,664 @@
+# SubTrack — Technology Stack Documentation
+
+# 1. Project Overview
+
+SubTrack is a fintech-focused subscription management platform designed to help users:
+
+* track recurring subscriptions
+* analyze spending
+* receive renewal reminders
+* optimize financial habits
+
+The system is designed with:
+
+* scalability
+* modularity
+* maintainability
+* fintech-grade architecture
+* production-readiness
+
+---
+
+# 2. Core Technology Philosophy
+
+The tech stack was selected based on:
+
+* developer productivity
+* scalability
+* strong TypeScript ecosystem
+* fintech compatibility
+* modern startup architecture
+* cloud-native deployment
+
+---
+
+# 3. Frontend Stack
+
+# Framework
+
+## Next.js
+
+### Why Chosen
+
+* server-side rendering
+* excellent developer experience
+* SEO support
+* fast routing
+* scalable architecture
+* strong TypeScript support
+
+### Responsibilities
+
+* dashboard UI
+* analytics rendering
+* authentication pages
+* subscription management UI
+
+---
+
+# Language
+
+## TypeScript
+
+### Why Chosen
+
+* type safety
+* maintainability
+* better scalability
+* safer API contracts
+* reduced runtime bugs
+
+---
+
+# Styling
+
+## Tailwind CSS
+
+### Why Chosen
+
+* rapid UI development
+* utility-first styling
+* highly scalable design system
+* consistent UI patterns
+
+### Responsibilities
+
+* responsive layouts
+* dark mode
+* dashboard styling
+* component styling
+
+---
+
+# State Management
+
+## Zustand
+
+### Why Chosen
+
+* lightweight
+* simple API
+* less boilerplate
+* scalable state handling
+
+### Responsibilities
+
+* auth state
+* user state
+* dashboard state
+* notification state
+
+---
+
+# Data Fetching
+
+## React Query / TanStack Query
+
+### Why Chosen
+
+* caching
+* background refetching
+* API synchronization
+* loading/error handling
+
+### Responsibilities
+
+* API requests
+* cache management
+* query invalidation
+
+---
+
+# Charts & Analytics
+
+## Recharts
+
+### Why Chosen
+
+* React-native integration
+* customizable charts
+* dashboard compatibility
+
+### Responsibilities
+
+* spending charts
+* category analytics
+* trend visualizations
+
+---
+
+# 4. Backend Stack
+
+# Framework
+
+## NestJS
+
+### Why Chosen
+
+* modular architecture
+* enterprise-level structure
+* dependency injection
+* scalable backend design
+* TypeScript-first ecosystem
+
+### Responsibilities
+
+* REST APIs
+* authentication
+* business logic
+* analytics processing
+* notification handling
+
+---
+
+# Language
+
+## TypeScript
+
+### Why Chosen
+
+* shared frontend/backend types
+* consistency
+* scalability
+* safer development
+
+---
+
+# Runtime
+
+## Node.js
+
+### Why Chosen
+
+* asynchronous processing
+* strong ecosystem
+* real-time capabilities
+* excellent API handling
+
+---
+
+# Validation
+
+## class-validator + class-transformer
+
+### Why Chosen
+
+* DTO validation
+* secure request handling
+* clean validation structure
+
+### Responsibilities
+
+* request validation
+* API payload validation
+
+---
+
+# Authentication
+
+## JWT Authentication
+
+### Why Chosen
+
+* stateless authentication
+* scalable auth system
+* API-friendly architecture
+
+### Responsibilities
+
+* login sessions
+* access control
+* API authorization
+
+---
+
+# OAuth
+
+## Google OAuth
+
+### Why Chosen
+
+* simplified onboarding
+* reduced signup friction
+* trusted authentication flow
+
+---
+
+# Password Security
+
+## bcrypt
+
+### Why Chosen
+
+* industry-standard password hashing
+* strong security
+
+---
+
+# API Documentation
+
+## Swagger/OpenAPI
+
+### Why Chosen
+
+* auto-generated API docs
+* developer-friendly testing
+* frontend/backend collaboration
+
+---
+
+# 5. Database Stack
+
+# Primary Database
+
+## PostgreSQL
+
+### Why Chosen
+
+* relational consistency
+* transactional support
+* fintech-grade reliability
+* strong indexing support
+
+### Responsibilities
+
+* users
+* subscriptions
+* analytics data
+* notifications
+* audit logs
+
+---
+
+# ORM
+
+## Prisma ORM
+
+### Why Chosen
+
+* type-safe queries
+* modern developer experience
+* migration support
+* schema management
+
+### Responsibilities
+
+* database modeling
+* query abstraction
+* migrations
+
+---
+
+# 6. Cache & Queue Stack
+
+# Cache Layer
+
+## Redis
+
+### Why Chosen
+
+* extremely fast
+* ideal for caching
+* queue integration
+* session handling
+
+### Responsibilities
+
+* caching
+* rate limiting
+* background job coordination
+
+---
+
+# Queue System
+
+## BullMQ
+
+### Why Chosen
+
+* Redis-powered
+* reliable job processing
+* delayed jobs support
+
+### Responsibilities
+
+* renewal reminders
+* notification jobs
+* scheduled tasks
+
+---
+
+# 7. Notification Stack
+
+# Email Service
+
+## Resend
+
+### Why Chosen
+
+* developer-friendly
+* modern email APIs
+* excellent DX
+
+### Responsibilities
+
+* reminder emails
+* onboarding emails
+* notification emails
+
+---
+
+# SMS Service
+
+## Twilio
+
+### Why Chosen
+
+* global SMS support
+* reliable delivery
+* scalable communication APIs
+
+### Responsibilities
+
+* OTP verification
+* reminder SMS
+* alerts
+
+---
+
+# 8. Analytics Stack
+
+# Product Analytics
+
+## PostHog
+
+### Why Chosen
+
+* user event tracking
+* funnel analysis
+* session analytics
+* product metrics
+
+### Responsibilities
+
+* user behavior analysis
+* engagement tracking
+* retention analytics
+
+---
+
+# Dashboard Analytics
+
+## Custom Analytics Engine
+
+### Responsibilities
+
+* spending summaries
+* category insights
+* yearly projections
+* financial trends
+
+---
+
+# 9. DevOps & Deployment Stack
+
+# Frontend Hosting
+
+## Vercel
+
+### Why Chosen
+
+* seamless Next.js deployment
+* automatic CI/CD
+* edge optimization
+
+---
+
+# Backend Hosting
+
+## Railway / AWS ECS
+
+### Why Chosen
+
+* scalable deployment
+* container compatibility
+* production-ready infrastructure
+
+---
+
+# Database Hosting
+
+## Supabase PostgreSQL / AWS RDS
+
+### Why Chosen
+
+* managed infrastructure
+* backups
+* scaling support
+
+---
+
+# Containerization
+
+## Docker
+
+### Why Chosen
+
+* environment consistency
+* easier deployments
+* scalable infrastructure
+
+---
+
+# CI/CD
+
+## GitHub Actions
+
+### Why Chosen
+
+* automated testing
+* deployment pipelines
+* integration workflows
+
+---
+
+# 10. Monitoring & Logging
+
+# Error Monitoring
+
+## Sentry
+
+### Responsibilities
+
+* error tracking
+* frontend monitoring
+* backend monitoring
+
+---
+
+# Metrics Monitoring
+
+## Prometheus + Grafana
+
+### Responsibilities
+
+* server metrics
+* queue monitoring
+* API latency tracking
+
+---
+
+# Logging
+
+## Winston / Pino
+
+### Responsibilities
+
+* API logs
+* error logs
+* audit logs
+
+---
+
+# 11. Security Stack
+
+# Security Middleware
+
+## Helmet
+
+### Responsibilities
+
+* HTTP security headers
+* XSS mitigation
+
+---
+
+# Rate Limiting
+
+## NestJS Throttler
+
+### Responsibilities
+
+* brute-force protection
+* API abuse prevention
+
+---
+
+# CORS Protection
+
+## NestJS CORS Middleware
+
+### Responsibilities
+
+* frontend/backend communication security
+
+---
+
+# 12. AI & Smart Features (V2)
+
+# AI Integration
+
+## OpenAI API
+
+### Responsibilities
+
+* financial insights
+* spending recommendations
+* smart summaries
+
+---
+
+# ML Possibilities
+
+Future:
+
+* recurring payment detection
+* financial behavior prediction
+* anomaly detection
+
+---
+
+# 13. Development Environment
+
+# Code Formatting
+
+## Prettier
+
+# Linting
+
+## ESLint
+
+# Git Hooks
+
+## Husky
+
+# Package Manager
+
+## pnpm
+
+---
+
+# 14. Recommended Infrastructure Diagram
+
+```txt id="0yv6w4"
+Frontend (Next.js)
+        ↓
+API Gateway (NestJS)
+        ↓
+Core Services
+ ├── Auth
+ ├── Subscriptions
+ ├── Analytics
+ ├── Notifications
+        ↓
+PostgreSQL + Redis
+        ↓
+Background Workers
+        ↓
+Email/SMS Providers
+```
+
+---
+
+# 15. Future Scalability Roadmap
+
+# Phase 1
+
+Monolithic modular backend
+
+# Phase 2
+
+Service separation
+
+* analytics service
+* notification service
+
+# Phase 3
+
+Microservices
+
+* Kafka event streaming
+* distributed systems
+
+# Phase 4
+
+Fintech-grade infrastructure
+
+* bank integrations
+* fraud systems
+* AI financial engine
+
+---
+
+# 16. Engineering Principles
+
+The technology stack prioritizes:
+
+* scalability
+* security
+* developer experience
+* maintainability
+* fintech reliability
+* cloud-native architecture
+
+The stack is intentionally aligned with modern fintech startup engineering practices.

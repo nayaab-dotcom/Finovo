@@ -1,0 +1,619 @@
+# SubTrack — AI Context Documentation
+
+# 1. Document Purpose
+
+This document defines the AI architecture, context system, intelligence layer, data flow, prompt engineering strategy, and AI feature design for SubTrack.
+
+The goal of the AI layer is to transform SubTrack from:
+
+* a passive subscription tracker
+
+into:
+
+* an intelligent financial assistant.
+
+---
+
+# 2. AI Vision
+
+# Product Philosophy
+
+The AI system should:
+
+* simplify financial understanding
+* proactively identify waste
+* provide actionable insights
+* assist users in financial decision-making
+
+The AI should feel:
+
+* helpful
+* intelligent
+* trustworthy
+* financially aware
+* non-intrusive
+
+---
+
+# 3. AI Feature Goals
+
+# Primary Goals
+
+* Generate financial insights
+* Detect spending patterns
+* Identify unused subscriptions
+* Predict financial risks
+* Recommend optimizations
+
+---
+
+# Secondary Goals
+
+* Improve user engagement
+* Increase retention
+* Personalize user experience
+* Enable future automation
+
+---
+
+# 4. AI System Architecture
+
+# High-Level AI Flow
+
+```txt id="e53q8k"
+User Financial Data
+        ↓
+Analytics Engine
+        ↓
+AI Context Builder
+        ↓
+Prompt Generation Layer
+        ↓
+LLM Processing
+        ↓
+Structured AI Response
+        ↓
+Frontend Rendering
+```
+
+---
+
+# Core AI Components
+
+```txt id="h8w1xs"
+AI Context Builder
+Prompt Engine
+Insights Generator
+Recommendation Engine
+Anomaly Detector
+Behavior Analyzer
+```
+
+---
+
+# 5. AI Feature Modules
+
+# 5.1 Financial Insights Engine
+
+# Purpose
+
+Generate natural-language financial summaries.
+
+---
+
+# Example Outputs
+
+```txt id="p4w7my"
+"You spent 18% more this month compared to last month."
+```
+
+```txt id="y6r3tx"
+"Your entertainment subscriptions account for 42% of recurring spending."
+```
+
+---
+
+# Data Inputs
+
+* monthly spending
+* category breakdown
+* subscription trends
+* historical changes
+
+---
+
+# 5.2 Subscription Waste Detection
+
+# Purpose
+
+Identify potentially unnecessary subscriptions.
+
+---
+
+# Detection Signals
+
+* inactive subscriptions
+* overlapping services
+* low usage frequency
+* duplicate services
+
+---
+
+# Example Outputs
+
+```txt id="u2d9za"
+"You may save ₹1,500 monthly by canceling unused subscriptions."
+```
+
+---
+
+# 5.3 Smart Recommendations Engine
+
+# Purpose
+
+Provide actionable optimization suggestions.
+
+---
+
+# Recommendation Examples
+
+```txt id="g7x4qn"
+"Switching yearly billing may reduce costs by 12%."
+```
+
+```txt id="b9m6vr"
+"You currently pay for multiple streaming platforms with similar content."
+```
+
+---
+
+# 5.4 Renewal Risk Prediction
+
+# Purpose
+
+Predict financial pressure caused by upcoming renewals.
+
+---
+
+# Example Outputs
+
+```txt id="v5k1cp"
+"You have ₹6,400 in renewals scheduled this week."
+```
+
+---
+
+# 5.5 Financial Health Score
+
+# Purpose
+
+Generate a simplified financial wellness score.
+
+---
+
+# Scoring Factors
+
+* spending growth
+* subscription count
+* unused subscriptions
+* category distribution
+* cancellation behavior
+
+---
+
+# Example
+
+```txt id="m3n7yf"
+Financial Health Score: 78/100
+```
+
+---
+
+# 6. AI Context Builder
+
+# Purpose
+
+The AI Context Builder converts raw financial data into structured context consumable by the LLM.
+
+This is the MOST important AI system component.
+
+---
+
+# Responsibilities
+
+* aggregate financial data
+* summarize analytics
+* reduce token usage
+* normalize context
+* provide AI-safe data
+
+---
+
+# Example AI Context Object
+
+```json id="y2t6hz"
+{
+  "monthlySpend": 4899,
+  "previousMonthSpend": 4200,
+  "topCategory": "Entertainment",
+  "activeSubscriptions": 12,
+  "upcomingRenewals": 4,
+  "unusedSubscriptions": 2
+}
+```
+
+---
+
+# Context Sources
+
+```txt id="k8q5ls"
+Subscriptions
+Analytics
+Notifications
+Behavioral Signals
+User Preferences
+Historical Trends
+```
+
+---
+
+# 7. Prompt Engineering System
+
+# Prompt Generation Flow
+
+```txt id="t4r9mx"
+Financial Data
+      ↓
+Context Builder
+      ↓
+Prompt Template
+      ↓
+LLM Request
+      ↓
+AI Response
+```
+
+---
+
+# Example Prompt
+
+```txt id="x1f8qn"
+Analyze this user's subscription spending patterns and provide concise financial insights.
+
+Monthly Spend: ₹4899
+Previous Month Spend: ₹4200
+Top Category: Entertainment
+Unused Subscriptions: 2
+Upcoming Renewals: 4
+
+Provide:
+- 3 financial insights
+- 2 optimization suggestions
+- 1 financial warning
+```
+
+---
+
+# Prompt Design Rules
+
+# Responses Should Be
+
+* concise
+* actionable
+* non-judgmental
+* financially focused
+* easy to understand
+
+---
+
+# Avoid
+
+* financial fear tactics
+* overly technical explanations
+* speculative claims
+
+---
+
+# 8. AI Response Structure
+
+# Standard AI Response
+
+```json id="q9w2lc"
+{
+  "insights": [],
+  "recommendations": [],
+  "warnings": [],
+  "score": 78
+}
+```
+
+---
+
+# Example Response
+
+```json id="j4k8vm"
+{
+  "insights": [
+    "You spent 18% more this month."
+  ],
+  "recommendations": [
+    "Cancel unused streaming services."
+  ],
+  "warnings": [
+    "High renewal activity expected this week."
+  ]
+}
+```
+
+---
+
+# 9. AI Backend Architecture
+
+# Recommended Structure
+
+```txt id="n7x1yb"
+src/
+ ├── ai/
+ │    ├── prompts/
+ │    ├── services/
+ │    ├── providers/
+ │    ├── context/
+ │    ├── analyzers/
+ │    └── dto/
+```
+
+---
+
+# Module Responsibilities
+
+# prompts/
+
+Prompt templates.
+
+# services/
+
+AI orchestration logic.
+
+# providers/
+
+LLM providers.
+
+# context/
+
+Financial context generation.
+
+# analyzers/
+
+Behavior analysis systems.
+
+---
+
+# 10. Recommended AI Stack
+
+# LLM Provider
+
+OpenAI API
+
+---
+
+# Models
+
+## Fast Tasks
+
+GPT-4.1-mini
+
+## Advanced Insights
+
+GPT-4.1
+
+---
+
+# Vector Database (Future)
+
+Pinecone
+OR
+pgvector
+
+---
+
+# Embedding Models (Future)
+
+text-embedding-3-small
+
+---
+
+# 11. AI API Design
+
+# Example Endpoint
+
+```http id="c6p4vz"
+GET /ai/insights
+```
+
+---
+
+# Response Example
+
+```json id="d8m2xy"
+{
+  "success": true,
+  "data": {
+    "insights": [],
+    "recommendations": [],
+    "warnings": []
+  }
+}
+```
+
+---
+
+# 12. AI Rate Limiting
+
+# Why Important?
+
+AI requests are:
+
+* expensive
+* latency-heavy
+* abuse-prone
+
+---
+
+# Recommended Limits
+
+```txt id="f3r7kn"
+10 AI requests/hour/user
+```
+
+---
+
+# 13. AI Caching Strategy
+
+# Cache AI Responses
+
+Use Redis to cache:
+
+* dashboard insights
+* monthly analysis
+* repeated prompts
+
+---
+
+# Cache Duration
+
+```txt id="s1v8pd"
+6-24 hours
+```
+
+depending on:
+
+* data freshness
+* spending activity
+
+---
+
+# 14. AI Safety & Privacy
+
+# Important Rules
+
+## Never Send
+
+* passwords
+* raw payment credentials
+* banking secrets
+* sensitive tokens
+
+---
+
+# AI Privacy Principles
+
+* minimum required context
+* anonymized processing
+* secure transport
+* no excessive retention
+
+---
+
+# Financial AI Constraints
+
+The AI must:
+
+* avoid pretending to be a financial advisor
+* avoid investment advice
+* avoid guaranteed financial claims
+
+---
+
+# 15. AI Monitoring
+
+# Track
+
+* response latency
+* token usage
+* failure rates
+* hallucination reports
+* user engagement
+
+---
+
+# Metrics
+
+```txt id="r9k2xv"
+AI usage rate
+Insight click-through rate
+Recommendation acceptance
+Retention impact
+```
+
+---
+
+# 16. Future AI Features
+
+# V2
+
+* recurring payment detection
+* smart categorization
+* personalized budgeting
+
+---
+
+# V3
+
+* predictive spending analysis
+* anomaly detection
+* financial forecasting
+
+---
+
+# V4
+
+* conversational financial assistant
+* autonomous optimization
+* advanced financial coaching
+
+---
+
+# 17. Future AI Architecture
+
+# Future Flow
+
+```txt id="w5n8fz"
+Financial Events
+      ↓
+Kafka Event Stream
+      ↓
+AI Processing Pipeline
+      ↓
+Realtime Recommendations
+```
+
+---
+
+# Future Technologies
+
+* Kafka
+* pgvector
+* Pinecone
+* event sourcing
+* realtime AI pipelines
+
+---
+
+# 18. Engineering Principles
+
+The AI system prioritizes:
+
+* usefulness
+* financial clarity
+* scalability
+* low hallucination risk
+* privacy
+* contextual intelligence
+
+The AI layer is intentionally designed to evolve from:
+
+* simple financial summaries
+
+into:
+
+* a full intelligent fintech assistant ecosystem.

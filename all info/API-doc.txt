@@ -1,0 +1,547 @@
+# SubTrack API Documentation
+
+# Base URL
+
+```http id="6g6d2u"
+https://api.subtrack.app/api/v1
+```
+
+---
+
+# Authentication
+
+## Authentication Method
+
+JWT Bearer Token
+
+## Header Format
+
+```http id="q0nq2s"
+Authorization: Bearer <access_token>
+```
+
+---
+
+# API Response Structure
+
+# Success Response
+
+```json id="0i1iyl"
+{
+  "success": true,
+  "message": "Operation successful",
+  "data": {}
+}
+```
+
+---
+
+# Error Response
+
+```json id="w9jvpd"
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": []
+}
+```
+
+---
+
+# 1. AUTH MODULE
+
+# 1.1 Register User
+
+## Endpoint
+
+```http id="on8pje"
+POST /auth/signup
+```
+
+## Request Body
+
+```json id="e38h23"
+{
+  "email": "user@example.com",
+  "password": "StrongPassword123",
+  "name": "Abhi"
+}
+```
+
+## Success Response
+
+```json id="f6jzpd"
+{
+  "success": true,
+  "message": "User created successfully",
+  "data": {
+    "user": {
+      "id": "uuid",
+      "email": "user@example.com"
+    },
+    "accessToken": "jwt_token",
+    "refreshToken": "refresh_token"
+  }
+}
+```
+
+---
+
+# 1.2 Login
+
+## Endpoint
+
+```http id="o3f6u6"
+POST /auth/login
+```
+
+## Request Body
+
+```json id="lf7s4m"
+{
+  "email": "user@example.com",
+  "password": "StrongPassword123"
+}
+```
+
+## Response
+
+```json id="vvj7ps"
+{
+  "success": true,
+  "data": {
+    "accessToken": "jwt_token",
+    "refreshToken": "refresh_token"
+  }
+}
+```
+
+---
+
+# 1.3 Refresh Token
+
+## Endpoint
+
+```http id="oaq9jv"
+POST /auth/refresh
+```
+
+## Request Body
+
+```json id="ywzy8h"
+{
+  "refreshToken": "refresh_token"
+}
+```
+
+---
+
+# 1.4 Logout
+
+## Endpoint
+
+```http id="j8hjlwm"
+POST /auth/logout
+```
+
+## Auth Required
+
+Yes
+
+---
+
+# 2. USER MODULE
+
+# 2.1 Get Current User
+
+## Endpoint
+
+```http id="k6hyvd"
+GET /users/me
+```
+
+## Auth Required
+
+Yes
+
+## Response
+
+```json id="vtjlwm"
+{
+  "success": true,
+  "data": {
+    "id": "uuid",
+    "name": "Abhi",
+    "email": "user@example.com"
+  }
+}
+```
+
+---
+
+# 2.2 Update Profile
+
+## Endpoint
+
+```http id="3z5j5s"
+PATCH /users/me
+```
+
+## Request Body
+
+```json id="rqcm1d"
+{
+  "name": "Updated Name"
+}
+```
+
+---
+
+# 3. SUBSCRIPTIONS MODULE
+
+# 3.1 Create Subscription
+
+## Endpoint
+
+```http id="4ym4ml"
+POST /subscriptions
+```
+
+## Auth Required
+
+Yes
+
+## Request Body
+
+```json id="ynr7s4"
+{
+  "name": "Netflix",
+  "category": "Entertainment",
+  "price": 649,
+  "currency": "INR",
+  "billingCycle": "MONTHLY",
+  "nextBillingDate": "2026-06-20",
+  "paymentMethod": "UPI"
+}
+```
+
+## Response
+
+```json id="qctfr7"
+{
+  "success": true,
+  "message": "Subscription created successfully",
+  "data": {
+    "id": "uuid"
+  }
+}
+```
+
+---
+
+# 3.2 Get All Subscriptions
+
+## Endpoint
+
+```http id="cmylzn"
+GET /subscriptions
+```
+
+## Query Parameters
+
+| Parameter | Type   | Description        |
+| --------- | ------ | ------------------ |
+| category  | string | Filter by category |
+| status    | string | ACTIVE/CANCELED    |
+| page      | number | Pagination         |
+| limit     | number | Items per page     |
+
+---
+
+# 3.3 Get Subscription By ID
+
+## Endpoint
+
+```http id="6p7sxr"
+GET /subscriptions/:id
+```
+
+---
+
+# 3.4 Update Subscription
+
+## Endpoint
+
+```http id="4krm7j"
+PATCH /subscriptions/:id
+```
+
+## Request Body
+
+```json id="9uv2i2"
+{
+  "price": 799,
+  "nextBillingDate": "2026-07-20"
+}
+```
+
+---
+
+# 3.5 Delete Subscription
+
+## Endpoint
+
+```http id="trmnvt"
+DELETE /subscriptions/:id
+```
+
+---
+
+# 3.6 Pause Subscription
+
+## Endpoint
+
+```http id="5f3rku"
+PATCH /subscriptions/:id/pause
+```
+
+---
+
+# 3.7 Cancel Subscription
+
+## Endpoint
+
+```http id="ttdvlr"
+PATCH /subscriptions/:id/cancel
+```
+
+---
+
+# 4. ANALYTICS MODULE
+
+# 4.1 Dashboard Summary
+
+## Endpoint
+
+```http id="a3ozw4"
+GET /analytics/dashboard
+```
+
+## Response
+
+```json id="p2mkdf"
+{
+  "success": true,
+  "data": {
+    "monthlySpend": 4899,
+    "yearlyProjection": 58788,
+    "activeSubscriptions": 12,
+    "upcomingRenewals": 4
+  }
+}
+```
+
+---
+
+# 4.2 Monthly Spending
+
+## Endpoint
+
+```http id="fx9fw4"
+GET /analytics/monthly-spending
+```
+
+## Response
+
+```json id="s0kdz8"
+{
+  "success": true,
+  "data": [
+    {
+      "month": "January",
+      "amount": 3200
+    }
+  ]
+}
+```
+
+---
+
+# 4.3 Category Breakdown
+
+## Endpoint
+
+```http id="u5yqf4"
+GET /analytics/category-breakdown
+```
+
+---
+
+# 4.4 Upcoming Renewals
+
+## Endpoint
+
+```http id="9vljlwm"
+GET /analytics/upcoming-renewals
+```
+
+---
+
+# 5. NOTIFICATIONS MODULE
+
+# 5.1 Get Notifications
+
+## Endpoint
+
+```http id="54cjlwm"
+GET /notifications
+```
+
+---
+
+# 5.2 Mark Notification as Read
+
+## Endpoint
+
+```http id="zs0vt8"
+PATCH /notifications/:id/read
+```
+
+---
+
+# 5.3 Notification Preferences
+
+## Endpoint
+
+```http id="0m0a34"
+PATCH /notifications/preferences
+```
+
+## Request Body
+
+```json id="9jjlwm"
+{
+  "emailNotifications": true,
+  "pushNotifications": true,
+  "renewalReminderDays": 3
+}
+```
+
+---
+
+# 6. AI INSIGHTS MODULE (V2)
+
+# 6.1 Get Financial Insights
+
+## Endpoint
+
+```http id="aqjlwm"
+GET /ai/insights
+```
+
+## Response
+
+```json id="1kbmjh"
+{
+  "success": true,
+  "data": [
+    {
+      "type": "SPENDING_ALERT",
+      "message": "You spent 24% more this month"
+    }
+  ]
+}
+```
+
+---
+
+# 7. ADMIN MODULE (Optional)
+
+# 7.1 Get Platform Stats
+
+## Endpoint
+
+```http id="mqjlwm"
+GET /admin/stats
+```
+
+## Admin Only
+
+Yes
+
+---
+
+# 8. Status Codes
+
+| Code | Meaning               |
+| ---- | --------------------- |
+| 200  | Success               |
+| 201  | Created               |
+| 400  | Bad Request           |
+| 401  | Unauthorized          |
+| 403  | Forbidden             |
+| 404  | Not Found             |
+| 500  | Internal Server Error |
+
+---
+
+# 9. Security Practices
+
+## Authentication
+
+* JWT access tokens
+* Refresh token rotation
+
+## API Security
+
+* Rate limiting
+* DTO validation
+* Input sanitization
+* Helmet middleware
+* CORS protection
+
+## Password Security
+
+* bcrypt hashing
+
+---
+
+# 10. Pagination Standard
+
+## Query Parameters
+
+```http id="0a3jl9"
+?page=1&limit=10
+```
+
+## Response Example
+
+```json id="3cjlwm"
+{
+  "success": true,
+  "data": [],
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "total": 50
+  }
+}
+```
+
+---
+
+# 11. Future APIs
+
+# Planned V2 APIs
+
+* bank account integrations
+* recurring payment detection
+* family plans
+* shared subscriptions
+* payment gateway integrations
+
+# Planned V3 APIs
+
+* AI budgeting assistant
+* automated cancellation flows
+* fintech-grade financial scoring

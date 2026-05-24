@@ -1,0 +1,500 @@
+# Product Requirements Document (PRD)
+
+# Project Name
+
+**SubTrack — Smart Subscription Management Platform**
+
+---
+
+# 1. Product Overview
+
+## Summary
+
+SubTrack is a fintech-focused subscription management platform that helps users track, manage, analyze, and optimize their recurring subscriptions.
+
+The platform provides:
+
+* subscription tracking
+* renewal reminders
+* spending analytics
+* smart financial insights
+* subscription health monitoring
+
+The goal is to help users reduce unnecessary recurring expenses and gain visibility into their financial commitments.
+
+---
+
+# 2. Problem Statement
+
+Users today subscribe to multiple digital services:
+
+* Netflix
+* Spotify
+* Adobe
+* ChatGPT
+* Cloud platforms
+* SaaS tools
+* gym memberships
+* utility plans
+
+Most users:
+
+* forget renewal dates
+* underestimate recurring expenses
+* continue paying for unused services
+* lack visibility into subscription spending
+
+There is no centralized and intelligent system helping users actively manage subscription-based spending.
+
+---
+
+# 3. Product Goals
+
+## Primary Goals
+
+* Help users track all subscriptions in one place
+* Prevent unexpected renewals
+* Improve financial awareness
+* Reduce unnecessary spending
+* Deliver proactive financial insights
+
+## Secondary Goals
+
+* Build fintech-grade backend architecture
+* Demonstrate analytics and product thinking
+* Create scalable SaaS-ready infrastructure
+
+---
+
+# 4. Target Users
+
+## Primary Users
+
+* Students
+* Young professionals
+* SaaS-heavy users
+* Freelancers
+* Remote workers
+
+## Secondary Users
+
+* Families managing shared subscriptions
+* Startup founders
+* Businesses tracking SaaS costs
+
+---
+
+# 5. Core Features (MVP)
+
+# 5.1 Authentication System
+
+## Features
+
+* Email/password signup
+* Login/logout
+* Google OAuth login
+* Password reset
+* JWT authentication
+* Refresh token rotation
+
+## User Story
+
+As a user,
+I want secure authentication,
+so that my financial data remains protected.
+
+---
+
+# 5.2 Subscription Management
+
+## Features
+
+Users can:
+
+* Add subscriptions
+* Edit subscriptions
+* Delete subscriptions
+* Pause subscriptions
+* Mark subscriptions as canceled
+
+## Subscription Fields
+
+* Subscription name
+* Price
+* Billing cycle
+* Category
+* Next billing date
+* Payment method
+* Currency
+* Status
+
+## User Story
+
+As a user,
+I want to manage all subscriptions in one dashboard,
+so that I can track recurring expenses easily.
+
+---
+
+# 5.3 Dashboard
+
+## Features
+
+Display:
+
+* Total monthly spending
+* Total yearly spending
+* Active subscriptions count
+* Upcoming renewals
+* Spending by category
+* Spending trends
+
+## User Story
+
+As a user,
+I want a financial overview dashboard,
+so that I can understand my subscription habits.
+
+---
+
+# 5.4 Renewal Reminder System
+
+## Features
+
+* Email reminders
+* Push notifications
+* Upcoming renewal alerts
+* Failed payment alerts
+
+## Reminder Timing
+
+* 7 days before renewal
+* 3 days before renewal
+* Same-day reminder
+
+## User Story
+
+As a user,
+I want reminders before renewals,
+so that I avoid unexpected charges.
+
+---
+
+# 5.5 Search & Filtering
+
+## Features
+
+Filter by:
+
+* category
+* billing cycle
+* price range
+* renewal date
+* active/canceled status
+
+Search:
+
+* subscription name
+* category
+
+---
+
+# 5.6 Analytics System
+
+## Features
+
+* Monthly spending trends
+* Category spending analysis
+* Subscription growth trends
+* Yearly cost projections
+
+## User Story
+
+As a user,
+I want spending analytics,
+so that I can make smarter financial decisions.
+
+---
+
+# 6. Advanced Features (V2+)
+
+# 6.1 AI Financial Insights
+
+Examples:
+
+* “You spent 28% more on subscriptions this month.”
+* “You have 4 overlapping streaming services.”
+* “This subscription appears unused.”
+
+---
+
+# 6.2 Smart Subscription Detection
+
+Detect recurring payments from:
+
+* Email parsing
+* SMS parsing
+* Bank transaction imports
+
+---
+
+# 6.3 Shared Family Plans
+
+Users can:
+
+* Share subscriptions
+* Split costs
+* Invite members
+
+---
+
+# 6.4 Financial Health Score
+
+Generate:
+
+* spending score
+* optimization suggestions
+* savings opportunities
+
+---
+
+# 6.5 SaaS Team Dashboard
+
+Business-focused features:
+
+* team subscriptions
+* employee seat tracking
+* department analytics
+
+---
+
+# 7. Non-Functional Requirements
+
+## Security
+
+* JWT authentication
+* Encrypted passwords
+* Rate limiting
+* Secure API handling
+* Audit logging
+
+## Performance
+
+* API response <300ms
+* Dashboard optimized with caching
+* Scalable background jobs
+
+## Scalability
+
+* Modular backend architecture
+* Queue-based notifications
+* Service-oriented architecture
+
+---
+
+# 8. Recommended Tech Stack
+
+## Frontend
+
+* Next.js
+* TypeScript
+* Tailwind CSS
+* Zustand
+
+## Backend
+
+* NestJS
+* TypeScript
+
+## Database
+
+* PostgreSQL
+
+## ORM
+
+* Prisma
+
+## Authentication
+
+* JWT
+* Google OAuth
+
+## Notifications
+
+* Resend
+* Twilio
+
+## Queues
+
+* Redis
+* BullMQ
+
+## Analytics
+
+* PostHog
+
+## Deployment
+
+* Vercel
+* Railway / AWS
+
+---
+
+# 9. Backend Architecture
+
+# Main Modules
+
+```txt
+src/
+ ├── auth/
+ ├── users/
+ ├── subscriptions/
+ ├── analytics/
+ ├── notifications/
+ ├── jobs/
+ ├── payments/
+ ├── common/
+ └── config/
+```
+
+---
+
+# 10. Database Design
+
+# Users Table
+
+```sql
+id
+email
+password
+created_at
+updated_at
+```
+
+# Subscriptions Table
+
+```sql
+id
+user_id
+name
+category
+price
+billing_cycle
+currency
+next_billing_date
+status
+payment_method
+created_at
+updated_at
+```
+
+# Notifications Table
+
+```sql
+id
+user_id
+subscription_id
+type
+sent_at
+status
+```
+
+---
+
+# 11. API Endpoints
+
+# Authentication
+
+```http
+POST /auth/signup
+POST /auth/login
+POST /auth/logout
+POST /auth/refresh
+```
+
+# Subscriptions
+
+```http
+GET /subscriptions
+POST /subscriptions
+PATCH /subscriptions/:id
+DELETE /subscriptions/:id
+```
+
+# Analytics
+
+```http
+GET /analytics/dashboard
+GET /analytics/monthly-spending
+GET /analytics/category-breakdown
+```
+
+# Notifications
+
+```http
+GET /notifications
+PATCH /notifications/:id/read
+```
+
+---
+
+# 12. Product Metrics
+
+## Success Metrics
+
+* Daily active users
+* Monthly active users
+* Reminder open rate
+* Subscription retention
+* User engagement
+* Average subscriptions tracked per user
+
+---
+
+# 13. Future Roadmap
+
+## V1
+
+* Basic subscription tracking
+* Dashboard
+* Reminders
+
+## V2
+
+* Analytics
+* Smart recommendations
+* AI insights
+
+## V3
+
+* Bank integrations
+* Automated detection
+* Family plans
+
+## V4
+
+* SaaS business features
+* Enterprise dashboard
+* Financial optimization engine
+
+---
+
+# 14. Risks & Challenges
+
+## Technical Risks
+
+* Notification reliability
+* Background job scaling
+* Financial data consistency
+
+## Product Risks
+
+* User retention
+* Data accuracy
+* Overcomplicated onboarding
+
+---
+
+# 15. Vision Statement
+
+SubTrack aims to become a smart financial assistant that helps users actively understand, manage, and optimize recurring financial commitments through intelligent subscription management.

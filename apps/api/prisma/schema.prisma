@@ -1,0 +1,174 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BillingCycle {
+  WEEKLY
+  MONTHLY
+  QUARTERLY
+  YEARLY
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAUSED
+  CANCELED
+  EXPIRED
+}
+
+enum NotificationType {
+  RENEWAL_REMINDER
+  FAILED_PAYMENT
+  PRICE_INCREASE
+  TRIAL_ENDING
+}
+
+enum DeliveryChannel {
+  EMAIL
+  SMS
+  PUSH
+  IN_APP
+}
+
+enum AuthProvider {
+  EMAIL
+  GOOGLE
+}
+
+enum Theme {
+  LIGHT
+  DARK
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String?
+  avatarUrl    String?
+  authProvider AuthProvider @default(EMAIL)
+  isVerified   Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  subscriptions       Subscription[]
+  notifications       Notification[]
+  sessions            Session[]
+  paymentMethods      PaymentMethod[]
+  analyticsSnapshots  AnalyticsSnapshot[]
+  settings            UserSettings?
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  userId       String
+  refreshToken String   @unique
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Subscription {
+  id              String             @id @default(uuid())
+  userId          String
+  name            String
+  description     String?
+  category        String?
+  logoUrl         String?
+  billingCycle    BillingCycle
+  price           Decimal            @db.Decimal(10, 2)
+  currency        String             @default("INR")
+  status          SubscriptionStatus @default(ACTIVE)
+  paymentMethodId String?
+  nextBillingDate DateTime           @db.Date
+  lastBilledDate  DateTime?          @db.Date
+  trialEndDate    DateTime?          @db.Date
+  autoRenew       Boolean            @default(true)
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  notifications Notification[]
+  logs          SubscriptionLog[]
+
+  @@index([userId])
+  @@index([nextBillingDate])
+  @@index([status])
+}
+
+model PaymentMethod {
+  id             String   @id @default(uuid())
+  userId         String
+  provider       String
+  methodType     String
+  lastFourDigits String?
+  expiryMonth    Int?
+  expiryYear     Int?
+  isDefault      Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id              String           @id @default(uuid())
+  userId          String
+  subscriptionId  String?
+  type            NotificationType
+  title           String
+  message         String
+  deliveryChannel DeliveryChannel
+  status          String           @default("PENDING")
+  scheduledAt     DateTime?
+  sentAt          DateTime?
+  readAt          DateTime?
+  createdAt       DateTime         @default(now())
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
+}
+
+model SubscriptionLog {
+  id             String   @id @default(uuid())
+  subscriptionId String
+  eventType      String
+  oldValue       Json?
+  newValue       Json?
+  createdAt      DateTime @default(now())
+
+  subscription Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+}
+
+model AnalyticsSnapshot {
+  id                 String   @id @default(uuid())
+  userId             String
+  monthlySpend       Decimal  @db.Decimal(10, 2)
+  yearlyProjection   Decimal  @db.Decimal(10, 2)
+  activeSubscriptions Int
+  generatedAt        DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model UserSettings {
+  id                 String   @id @default(uuid())
+  userId             String   @unique
+  emailNotifications Boolean  @default(true)
+  pushNotifications  Boolean  @default(true)
+  reminderDaysBefore Int      @default(3)
+  currency           String   @default("INR")
+  timezone           String   @default("Asia/Kolkata")
+  theme              Theme    @default(LIGHT)
+  createdAt          DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
