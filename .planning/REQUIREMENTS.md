@@ -26,12 +26,12 @@
 
 ### Dashboard
 
-- [ ] **DASH-01**: User can see total monthly subscription spend
-- [ ] **DASH-02**: User can see total yearly subscription projection
-- [ ] **DASH-03**: User can see count of active subscriptions
-- [ ] **DASH-04**: User can see upcoming renewals within the next 30 days as cards
-- [ ] **DASH-05**: User can see spending by category as a visual chart
-- [ ] **DASH-06**: User can see monthly spending trend over time as a line chart
+- [x] **DASH-01**: User can see total monthly subscription spend
+- [x] **DASH-02**: User can see total yearly subscription projection
+- [x] **DASH-03**: User can see count of active subscriptions
+- [x] **DASH-04**: User can see upcoming renewals within the next 30 days as cards
+- [x] **DASH-05**: User can see spending by category as a visual chart
+- [x] **DASH-06**: User can see monthly spending trend over time as a line chart
 
 ### Notifications
 
@@ -113,12 +113,12 @@
 | SUB-05 | Phase 2 | Pending |
 | SUB-06 | Phase 2 | Pending |
 | SUB-07 | Phase 2 | Pending |
-| DASH-01 | Phase 3 | Pending |
-| DASH-02 | Phase 3 | Pending |
-| DASH-03 | Phase 3 | Pending |
-| DASH-04 | Phase 3 | Pending |
-| DASH-05 | Phase 3 | Pending |
-| DASH-06 | Phase 3 | Pending |
+| DASH-01 | Phase 3 | ✅ Completed |
+| DASH-02 | Phase 3 | ✅ Completed |
+| DASH-03 | Phase 3 | ✅ Completed |
+| DASH-04 | Phase 3 | ✅ Completed |
+| DASH-05 | Phase 3 | ✅ Completed |
+| DASH-06 | Phase 3 | ✅ Completed |
 | NOTF-01 | Phase 4 | Pending |
 | NOTF-02 | Phase 4 | Pending |
 | NOTF-03 | Phase 4 | Pending |

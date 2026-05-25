@@ -3,10 +3,14 @@ import { PrismaService } from '../prisma/prisma.service';
 import { CreateSubscriptionDto } from './dto/create-subscription.dto';
 import { UpdateSubscriptionDto } from './dto/update-subscription.dto';
 import { calculateNextBillingDate } from './utils/billing-helper';
+import { JobsService } from '../jobs/jobs.service';
 
 @Injectable()
 export class SubscriptionsService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private jobsService: JobsService,
+  ) {}
 
   async create(userId: string, createDto: CreateSubscriptionDto) {
     return this.prisma.$transaction(async (tx) => {
@@ -37,6 +41,13 @@ export class SubscriptionsService {
         },
       });
 
+      return subscription;
+    }).then((subscription) => {
+      this.jobsService.scheduleRenewalReminder(
+        subscription.id,
+        userId,
+        new Date(createDto.nextBillingDate),
+      );
       return subscription;
     });
   }
@@ -116,5 +127,57 @@ export class SubscriptionsService {
     });
 
     return { success: true, message: 'Subscription successfully deleted' };
+  }
+
+  async pause(userId: string, id: string) {
+    const existing = await this.findOne(userId, id);
+
+    if (existing.status === 'PAUSED') {
+      return existing;
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      const updated = await tx.subscription.update({
+        where: { id },
+        data: { status: 'PAUSED' },
+      });
+
+      await tx.subscriptionLog.create({
+        data: {
+          subscriptionId: id,
+          eventType: 'STATUS_CHANGED',
+          oldValue: { status: existing.status },
+          newValue: { status: 'PAUSED' },
+        },
+      });
+
+      return updated;
+    });
+  }
+
+  async cancel(userId: string, id: string) {
+    const existing = await this.findOne(userId, id);
+
+    if (existing.status === 'CANCELED') {
+      return existing;
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      const updated = await tx.subscription.update({
+        where: { id },
+        data: { status: 'CANCELED' },
+      });
+
+      await tx.subscriptionLog.create({
+        data: {
+          subscriptionId: id,
+          eventType: 'STATUS_CHANGED',
+          oldValue: { status: existing.status },
+          newValue: { status: 'CANCELED' },
+        },
+      });
+
+      return updated;
+    });
   }
 }

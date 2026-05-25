@@ -5,15 +5,15 @@
 See: .planning/PROJECT.md (updated 2026-05-24)
 
 **Core value:** Users can see exactly what they're paying for every month and never get surprised by an unexpected renewal charge.
-**Current focus:** Phase 2 — Subscription Management API
+**Current focus:** Phase 3 — Frontend Foundation & Dashboard
 
 ---
 
 ## Current Status
 
 **Milestone:** v1.0 — MVP Launch
-**Active Phase:** Phase 2 — Subscription Management API
-**Phase Status:** In Progress (Wave 1 backend completed)
+**Active Phase:** Phase 3 — Frontend Foundation & Dashboard
+**Phase Status:** Completed
 
 **Progress:**
 - [x] Project initialized
@@ -33,6 +33,16 @@ See: .planning/PROJECT.md (updated 2026-05-24)
 - [x] Subscription CRUD backend API fully built
 - [x] Billing cycle automatic computation utility constructed
 - [x] Change history and audit trail logger integrated in database transaction lifecycle
+- [x] Login/signup pages with end-to-end API integration
+- [x] Google OAuth callback handling
+- [x] Edge middleware for route protection
+- [x] Dashboard with stats cards, upcoming renewals, category pie chart, monthly trend line chart
+- [x] Reusable dashboard components (StatsCard, UpcomingRenewals, CategoryChart, MonthlyTrendChart)
+- [x] Skeleton loaders for all loading states
+- [x] Desktop sidebar nav + mobile bottom nav
+- [x] Zustand auth store with localStorage persistence
+- [x] Axios instance with token refresh interceptor
+- [x] React Query provider and custom dashboard hook
 
 ---
 
@@ -42,7 +52,7 @@ See: .planning/PROJECT.md (updated 2026-05-24)
 |-------|------|--------|------------|
 | 1 | Project Foundation & Auth Backend | 🟡 In Progress | 75% |
 | 2 | Subscription Management API | 🟡 In Progress | 90% |
-| 3 | Frontend Foundation & Dashboard | ⬜ Pending | 0% |
+| 3 | Frontend Foundation & Dashboard | ✅ Completed | 100% |
 | 4 | Notification System | ⬜ Pending | 0% |
 | 5 | Search, Filtering & Analytics | ⬜ Pending | 0% |
 | 6 | User Settings & Polish | ⬜ Pending | 0% |
@@ -57,6 +67,11 @@ See: .planning/PROJECT.md (updated 2026-05-24)
 - 2026-05-24: Implemented dynamic billing calendar helpers advancing schedules by Week/Month/Quarter/Year
 - 2026-05-24: Integrated database-level change capture logging to SubscriptionLog
 - 2026-05-24: Next.js frontend Lucide icon imports pruned and production build successfully compiled
+- 2026-05-25: Built login/signup pages with full API integration and Google OAuth
+- 2026-05-25: Built edge middleware for route protection (redirect unauthenticated to /login)
+- 2026-05-25: Built dashboard with StatsCard, UpcomingRenewals, CategoryChart, MonthlyTrendChart
+- 2026-05-25: Built skeleton loaders, Zustand auth store, Axios interceptor, and dashboard hook
+- 2026-05-25: Built responsive navigation — desktop sidebar + mobile bottom nav
 
 ---
 
@@ -80,9 +95,10 @@ None at this time.
 
 ## Next Steps
 
-Launch development servers (`npm run dev`) and proceed to Phase 3 (Frontend Foundation & Dashboard panels).
+Proceed to Phase 4 (Notification System) — implement BullMQ queue workers, email reminders, and in-app notification center.
 
 ---
-*Last updated: 2026-05-24 after Phase 2 initialization*
+
+*Last updated: 2026-05-25 after Phase 3 completion*
 
 

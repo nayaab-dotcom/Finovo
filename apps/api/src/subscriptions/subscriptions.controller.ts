@@ -50,4 +50,14 @@ export class SubscriptionsController {
   remove(@Req() req: any, @Param('id') id: string) {
     return this.subscriptionsService.remove(req.user.id, id);
   }
+
+  @Patch(':id/pause')
+  pause(@Req() req: any, @Param('id') id: string) {
+    return this.subscriptionsService.pause(req.user.id, id);
+  }
+
+  @Patch(':id/cancel')
+  cancel(@Req() req: any, @Param('id') id: string) {
+    return this.subscriptionsService.cancel(req.user.id, id);
+  }
 }

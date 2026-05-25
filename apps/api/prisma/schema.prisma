@@ -59,6 +59,7 @@ model User {
   subscriptions       Subscription[]
   notifications       Notification[]
   sessions            Session[]
+  resetTokens         ResetToken[]
   paymentMethods      PaymentMethod[]
   analyticsSnapshots  AnalyticsSnapshot[]
   settings            UserSettings?
@@ -72,6 +73,20 @@ model Session {
   createdAt    DateTime @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ResetToken {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([userId])
 }
 
 model Subscription {

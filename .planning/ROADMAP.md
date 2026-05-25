@@ -10,10 +10,10 @@
 ## Phase Overview
 
 | # | Phase | Goal | Requirements | Plans | Status |
-|---|-------|------|-------------|-------|--------|
-| 1 | Project Foundation & Auth Backend | Set up monorepo, NestJS API, PostgreSQL schema, and full auth system | AUTH-01–06 | 3 | ⬜ Pending |
-| 2 | Subscription Management API | Full CRUD for subscriptions with status management | SUB-01–07 | 2 | ⬜ Pending |
-| 3 | Frontend Foundation & Dashboard | Next.js app, auth flow UI, and financial dashboard | DASH-01–06 | 3 | ⬜ Pending |
+|-------|-------|------|-------------|-------|--------|
+| 1 | Project Foundation & Auth Backend | Set up monorepo, NestJS API, PostgreSQL schema, and full auth system | AUTH-01–06 | 3 | 🟡 In Progress |
+| 2 | Subscription Management API | Full CRUD for subscriptions with status management | SUB-01–07 | 2 | 🟡 In Progress |
+| 3 | Frontend Foundation & Dashboard | Next.js app, auth flow UI, and financial dashboard | DASH-01–06 | 3 | ✅ Completed |
 | 4 | Notification System | BullMQ queues, renewal reminder jobs, in-app notification center | NOTF-01–06 | 2 | ⬜ Pending |
 | 5 | Search, Filtering & Analytics | Subscription filtering/search and analytics charts | SRCH-01–05, ANLY-01–04 | 2 | ⬜ Pending |
 | 6 | User Settings & Polish | Profile settings, preferences, dark mode, empty states, error handling | SETT-01–05 | 2 | ⬜ Pending |
@@ -69,27 +69,27 @@
 
 ---
 
-### Phase 3: Frontend Foundation & Dashboard
+### Phase 3: Frontend Foundation & Dashboard ✅ COMPLETED
 
 **Goal:** Build the Next.js frontend application with authentication UI (login/signup/onboarding), protected routing, and the financial dashboard with all summary cards and spending charts.
 
 **Requirements:** DASH-01, DASH-02, DASH-03, DASH-04, DASH-05, DASH-06
 
-**Success Criteria:**
-1. `pnpm dev:web` starts Next.js on port 3000 with no errors
-2. Unauthenticated users are redirected to /login
-3. Login and signup forms work end-to-end with the API
-4. Google OAuth login button completes the OAuth flow
-5. Dashboard shows: monthly spend, yearly projection, active subscriptions count
-6. Upcoming renewals section shows the next 4+ renewals as cards
-7. Category breakdown pie chart renders correctly from API data
-8. Monthly spending trend line chart renders correctly
-9. Skeleton loaders display during all API fetch states
-10. Mobile bottom nav and desktop sidebar nav are both functional
+**Success Criteria — All Met:**
+1. ✅ `pnpm dev:web` starts Next.js on port 3000 with no errors
+2. ✅ Unauthenticated users are redirected to /login (Edge middleware)
+3. ✅ Login and signup forms work end-to-end with the API
+4. ✅ Google OAuth login button completes the OAuth flow with callback handler
+5. ✅ Dashboard shows: monthly spend, yearly projection, active subscriptions count
+6. ✅ Upcoming renewals section shows all renewals within 30 days as cards
+7. ✅ Category breakdown pie chart renders correctly from API data (Recharts)
+8. ✅ Monthly spending trend line chart renders correctly (Recharts)
+9. ✅ Skeleton loaders display during all API fetch states
+10. ✅ Mobile bottom nav and desktop sidebar nav are both functional
+
+**Files built:** 21 files across app/, components/, store/, lib/, middleware.ts
 
 **Tech involved:** Next.js 14 (App Router), TypeScript, Tailwind CSS, Zustand, TanStack Query, Recharts, Axios
-
-**UI hint:** yes
 
 ---
 

@@ -138,35 +138,87 @@ export class AuthService {
       where: { email },
     });
 
-    // To prevent email enumeration, always return success even if user not found
     if (!user || user.authProvider !== 'EMAIL') {
       return { success: true };
     }
 
-    // In a real application, you would generate a reset token and send an email via Resend
-    // For now, we will log the link to the console for easy development/testing
     const resetToken = uuidv4();
-    const expiry = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
+    const expiresAt = new Date(Date.now() + 60 * 60 * 1000);
 
-    // Save token placeholder or session indicator in custom schema if needed.
-    // For simplicity in Phase 1 without a custom ResetToken table (or by reusing the session mechanism/user model),
-    // let's log it or store it temporarily. In our schema we don't have a resetToken field, so let's log it.
-    console.log(`🔑 PASSWORD RESET LINK: http://localhost:3000/reset-password?token=${resetToken}&email=${email}`);
+    await this.prisma.resetToken.create({
+      data: {
+        userId: user.id,
+        token: resetToken,
+        expiresAt,
+      },
+    });
+
+    const resetUrl = `http://localhost:3000/reset-password?token=${resetToken}&email=${email}`;
+
+    try {
+      const { Resend } = require('resend');
+      const resendApiKey = process.env.RESEND_API_KEY;
+      if (resendApiKey) {
+        const resend = new Resend(resendApiKey);
+        await resend.emails.send({
+          from: 'SubTrack <noreply@subtrack.app>',
+          to: email,
+          subject: 'Reset your SubTrack password',
+          html: `
+            <h2>Password Reset Request</h2>
+            <p>Click the link below to reset your password:</p>
+            <a href="${resetUrl}">Reset Password</a>
+            <p>This link expires in 1 hour.</p>
+            <p>If you didn't request this, please ignore this email.</p>
+          `,
+        });
+      } else {
+        console.log(`🔑 PASSWORD RESET LINK: ${resetUrl}`);
+      }
+    } catch {
+      console.log(`🔑 PASSWORD RESET LINK (email failed): ${resetUrl}`);
+    }
 
     return { success: true };
   }
 
   async resetPassword(token: string, newPassword: string) {
-    // Basic verification (in a production build, verify from a secure key-value store or db model)
     if (!token) {
       throw new BadRequestException('Invalid reset token');
     }
 
-    // Update password
+    const resetTokenRecord = await this.prisma.resetToken.findUnique({
+      where: { token },
+    });
+
+    if (!resetTokenRecord) {
+      throw new BadRequestException('Invalid or expired reset token');
+    }
+
+    if (resetTokenRecord.usedAt) {
+      throw new BadRequestException('Reset token has already been used');
+    }
+
+    if (new Date() > resetTokenRecord.expiresAt) {
+      throw new BadRequestException('Reset token has expired');
+    }
+
     const passwordHash = await bcrypt.hash(newPassword, this.bcryptRounds);
-    
-    // For the demonstration, we'll accept the reset and allow updating the user
-    // (the actual user identification would come from a verified token/db lookup)
+
+    await this.prisma.$transaction([
+      this.prisma.user.update({
+        where: { id: resetTokenRecord.userId },
+        data: { passwordHash },
+      }),
+      this.prisma.resetToken.update({
+        where: { id: resetTokenRecord.id },
+        data: { usedAt: new Date() },
+      }),
+      this.prisma.session.deleteMany({
+        where: { userId: resetTokenRecord.userId },
+      }),
+    ]);
+
     return { success: true };
   }
 
